@@ -55,6 +55,7 @@ function App() {
       });
     }
   };
+
   const deletarNota = (id) => {
     fetch(`${API_URL}/${id}`, {
       method: 'DELETE'
@@ -77,9 +78,9 @@ function App() {
   };
 
   return (
-    // ... (o restante do seu JSX permanece igual)
     <div style={{ padding: '20px', fontFamily: 'sans-serif', maxWidth: '700px' }}>
-      <h1>Painel de Auditoria de Notas Fiscais</h1>
+      <h1 style={{ whiteSpace: 'nowrap', fontSize: '24px' }}>Painel de Auditoria de Notas Fiscais</h1>
+      
       <form onSubmit={salvarNota} style={{ marginBottom: '20px', padding: '15px', backgroundColor: idEmEdicao ? '#fff3cd' : '#f5f5f5', borderRadius: '8px', border: idEmEdicao ? '1px solid #ffe69c' : 'none' }}>
         <h3>{idEmEdicao ? "✏️ Editar Nota" : "Inserir Nova Nota"}</h3>
         <input type="text" placeholder="Qual é o item?" value={nomeItem} onChange={(e) => setNomeItem(e.target.value)} required style={{ marginRight: '10px', padding: '8px', width: '250px' }} />
@@ -89,7 +90,7 @@ function App() {
         </button>
         {idEmEdicao && <button type="button" onClick={cancelarEdicao} style={{ marginLeft: '10px', padding: '8px 15px', cursor: 'pointer', backgroundColor: '#6c757d', color: '#fff', border: 'none', borderRadius: '5px' }}>Cancelar</button>}
       </form>
-      {/* ... (o resto da sua renderização) */}
+
       {notas.length === 0 ? <p>Sem notas ou a procurar dados na base...</p> : 
       <ul style={{ listStyleType: 'none', padding: 0 }}>
         {notas.map((nota) => (
